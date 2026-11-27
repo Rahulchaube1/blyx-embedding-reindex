@@ -1,10 +1,12 @@
 # Embedding Reindex
 
-![Package logo](https://github.com/Rahulchaube1/blyx-embedding-reindex/raw/v0.1.1/editor/icon.png)
+![African pygmy kingfisher](https://github.com/Rahulchaube1/blyx-embedding-reindex/raw/v0.1.2/editor/icon.png)
 
 Build and verify a new embedding index without routing queries to partially ingested vectors.
 
-Machine learning and evaluation · framework · 0.1.1
+Machine learning and evaluation · framework · 0.1.2
+
+Framework bird: African pygmy kingfisher.
 
 ## Drive the workflow
 
@@ -38,11 +40,11 @@ Run `blyxc native-run main.blyx` to reproduce `expected.txt`. Run `blyxc native-
 ## Try the published project
 
 ```sh
-nest demo embedding_reindex@0.1.1
+nest demo embedding_reindex@0.1.2
 blyxc native-run embedding_reindex-demo/main.blyx
 ```
 
-Install with `nest add embedding_reindex@0.1.1` and import `vendor::embedding_reindex::embedding_reindex`.
+Install with `nest add embedding_reindex@0.1.2` and import `vendor::embedding_reindex::embedding_reindex`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)
 

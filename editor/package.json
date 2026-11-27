@@ -2,7 +2,7 @@
   "name": "blyx-embedding-reindex",
   "displayName": "Embedding Reindex for Blyx",
   "publisher": "RahulChaube",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Build and verify a new embedding index without routing queries to partially ingested vectors.",
   "license": "MIT",
   "engines": {

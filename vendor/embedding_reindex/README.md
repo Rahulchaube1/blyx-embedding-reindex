@@ -2,7 +2,9 @@
 
 Build and verify a new embedding index without routing queries to partially ingested vectors.
 
-Machine learning and evaluation · framework · 0.1.1
+Machine learning and evaluation · framework · 0.1.2
+
+Framework bird: African pygmy kingfisher.
 
 ## Drive the workflow
 
@@ -32,10 +34,10 @@ blyxc native-run main.blyx -- documents 2 vectors 2 finish 0 bad 1 vectors 1 fin
 ## Try the published project
 
 ```sh
-nest demo embedding_reindex@0.1.1
+nest demo embedding_reindex@0.1.2
 blyxc native-run embedding_reindex-demo/main.blyx
 ```
 
-Install with `nest add embedding_reindex@0.1.1` and import `vendor::embedding_reindex::embedding_reindex`.
+Install with `nest add embedding_reindex@0.1.2` and import `vendor::embedding_reindex::embedding_reindex`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)
