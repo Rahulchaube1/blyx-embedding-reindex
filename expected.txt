@@ -1,0 +1,7 @@
+build_index
+add_vectors
+probe_search
+repair_vectors
+add_vectors
+probe_search
+swap_alias

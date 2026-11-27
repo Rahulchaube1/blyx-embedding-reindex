@@ -1,0 +1,44 @@
+use std::cli;
+use vendor::embedding_reindex::embedding_reindex;
+
+fn main() {
+    let mut state = embedding_reindex_start();
+    state = embedding_reindex_step(state, "documents", 2.0);
+    println!(embedding_reindex_command(state));
+    state = embedding_reindex_step(state, "vectors", 2.0);
+    println!(embedding_reindex_command(state));
+    state = embedding_reindex_step(state, "finish", 0.0);
+    println!(embedding_reindex_command(state));
+    state = embedding_reindex_step(state, "bad", 1.0);
+    println!(embedding_reindex_command(state));
+    state = embedding_reindex_step(state, "vectors", 1.0);
+    println!(embedding_reindex_command(state));
+    state = embedding_reindex_step(state, "finish", 0.0);
+    println!(embedding_reindex_command(state));
+    state = embedding_reindex_step(state, "good", 0.0);
+    println!(embedding_reindex_command(state));
+    println!(len(embedding_reindex_step([], "bad", 0.0)));
+    println!(embedding_reindex_command(embedding_reindex_step(embedding_reindex_start(), "unrecognized", 0.0)));
+    println!(len(embedding_reindex_replay(args_new(), [1])));
+    let mut events = args_new();
+    events = args_push(events, "documents");
+    events = args_push(events, "vectors");
+    events = args_push(events, "finish");
+    events = args_push(events, "bad");
+    events = args_push(events, "vectors");
+    events = args_push(events, "finish");
+    events = args_push(events, "good");
+    println!(embedding_reindex_command(embedding_reindex_replay(events, [2, 2, 0, 1, 1, 0, 0])));
+    let branch_0 = embedding_reindex_step([0, 0, 0], "documents", 1.0);
+    println!(at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && embedding_reindex_command(branch_0) == "build_index");
+    let branch_1 = embedding_reindex_step([1, 1, 0], "vectors", 1.0);
+    println!(at(branch_1, 0) == 1.0 && at(branch_1, 1) == 0.0 && embedding_reindex_command(branch_1) == "add_vectors");
+    let branch_2 = embedding_reindex_step([1, 0, 0], "finish", 0.0);
+    println!(at(branch_2, 0) == 2.0 && at(branch_2, 1) == 0.0 && embedding_reindex_command(branch_2) == "probe_search");
+    let branch_3 = embedding_reindex_step([2, 0, 0], "bad", 1.0);
+    println!(at(branch_3, 0) == 1.0 && at(branch_3, 1) == 1.0 && embedding_reindex_command(branch_3) == "repair_vectors");
+    let branch_4 = embedding_reindex_step([2, 0, 0], "good", 0.0);
+    println!(at(branch_4, 0) == 3.0 && at(branch_4, 1) == 0.0 && embedding_reindex_command(branch_4) == "swap_alias");
+    let branch_5 = embedding_reindex_step([3, 0, 0], "retire", 0.0);
+    println!(at(branch_5, 0) == 4.0 && at(branch_5, 1) == 0.0 && embedding_reindex_command(branch_5) == "delete_old_index");
+}

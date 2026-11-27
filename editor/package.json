@@ -1,0 +1,28 @@
+{
+  "name": "blyx-embedding-reindex",
+  "displayName": "Embedding Reindex for Blyx",
+  "publisher": "RahulChaube",
+  "version": "0.1.1",
+  "description": "Build and verify a new embedding index without routing queries to partially ingested vectors.",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Snippets"
+  ],
+  "icon": "icon.png",
+  "homepage": "https://nest.blyx-lang.space/packages/embedding_reindex.html",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rahulchaube1/blyx-embedding-reindex.git"
+  },
+  "contributes": {
+    "snippets": [
+      {
+        "language": "blyx",
+        "path": "./snippets.json"
+      }
+    ]
+  }
+}

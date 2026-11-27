@@ -1,0 +1,27 @@
+{
+  "embedding_reindex_start": {
+    "prefix": "embedding_reindex_start",
+    "body": "embedding_reindex_start()",
+    "description": "Embedding Reindex \u00b7 Build and verify a new embedding index without routing queries to partially ingested vectors."
+  },
+  "embedding_reindex_step": {
+    "prefix": "embedding_reindex_step",
+    "body": "embedding_reindex_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Embedding Reindex \u00b7 Build and verify a new embedding index without routing queries to partially ingested vectors."
+  },
+  "embedding_reindex_command": {
+    "prefix": "embedding_reindex_command",
+    "body": "embedding_reindex_command(${1:snapshot})",
+    "description": "Embedding Reindex \u00b7 Build and verify a new embedding index without routing queries to partially ingested vectors."
+  },
+  "embedding_reindex_replay": {
+    "prefix": "embedding_reindex_replay",
+    "body": "embedding_reindex_replay(${1:events}, ${2:values})",
+    "description": "Embedding Reindex \u00b7 Build and verify a new embedding index without routing queries to partially ingested vectors."
+  },
+  "Import embedding_reindex": {
+    "prefix": "use_embedding_reindex",
+    "body": "use vendor::embedding_reindex::embedding_reindex;",
+    "description": "Import the installed Embedding Reindex module"
+  }
+}

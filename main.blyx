@@ -1,0 +1,43 @@
+use std::cli;
+use std::text;
+use vendor::embedding_reindex::embedding_reindex;
+
+fn main() {
+    let arguments = cli_args();
+    if args_len(arguments) > 0 {
+        if args_len(arguments) % 2 != 0 {
+            stderr_line("Expected event and value pairs");
+            process_exit(2);
+        }
+        let mut live = embedding_reindex_start();
+        let mut i = 0;
+        while i < args_len(arguments) {
+            let input = args_at(arguments, i + 1);
+            if !text_is_number(input) {
+                stderr_line("Expected a whole numeric event value");
+                process_exit(2);
+            }
+            live = embedding_reindex_step(live, args_at(arguments, i), text_number(input));
+            let command = embedding_reindex_command(live);
+            println!(command);
+            if command == "reject" { process_exit(1); }
+            i += 2;
+        }
+        return;
+    }
+    let mut state = embedding_reindex_start();
+    state = embedding_reindex_step(state, "documents", 2.0);
+    println!(embedding_reindex_command(state));
+    state = embedding_reindex_step(state, "vectors", 2.0);
+    println!(embedding_reindex_command(state));
+    state = embedding_reindex_step(state, "finish", 0.0);
+    println!(embedding_reindex_command(state));
+    state = embedding_reindex_step(state, "bad", 1.0);
+    println!(embedding_reindex_command(state));
+    state = embedding_reindex_step(state, "vectors", 1.0);
+    println!(embedding_reindex_command(state));
+    state = embedding_reindex_step(state, "finish", 0.0);
+    println!(embedding_reindex_command(state));
+    state = embedding_reindex_step(state, "good", 0.0);
+    println!(embedding_reindex_command(state));
+}

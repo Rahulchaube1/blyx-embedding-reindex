@@ -1,0 +1,70 @@
+// Build and verify a new embedding index without routing queries to partially ingested vectors.
+use std::cli;
+
+pub fn embedding_reindex_start() -> vector { [0, 0, 0] }
+
+pub fn embedding_reindex_step(snapshot: vector, event: str, value: f64) -> vector {
+    if len(snapshot) != 3 { return []; }
+    let phase = at(snapshot, 0);
+    let saved = at(snapshot, 1);
+    let previous = at(snapshot, 2);
+    if !(phase >= 0.0 && phase < 5.0 && phase % 1.0 == 0.0 && previous >= 0.0 && previous < 7.0 && previous % 1.0 == 0.0 && saved >= 0.0 && saved <= 9007199254740991.0 && saved % 1.0 == 0.0) { return []; }
+    if !(value >= 0.0 && value <= 1000000000.0 && value % 1.0 == 0.0) { return [phase, saved, 0]; }
+    // idle
+    if phase == 0.0 {
+        if event == "documents" && value>0.0 {
+            return [1, value, 1]; // build_index
+        }
+    }
+    // ingest
+    if phase == 1.0 {
+        if event == "vectors" && value>0.0 && value<=saved {
+            return [1, saved-value, 2]; // add_vectors
+        }
+        if event == "finish" && saved==0.0 {
+            return [2, 0.0, 3]; // probe_search
+        }
+    }
+    // testing
+    if phase == 2.0 {
+        if event == "bad" && value>0.0 {
+            return [1, value, 4]; // repair_vectors
+        }
+        if event == "good" {
+            return [3, 0.0, 5]; // swap_alias
+        }
+    }
+    // ready
+    if phase == 3.0 {
+        if event == "retire" {
+            return [4, 0.0, 6]; // delete_old_index
+        }
+    }
+    [phase, saved, 0]
+}
+
+pub fn embedding_reindex_command(snapshot: vector) -> str {
+    if len(snapshot) != 3 { return "invalid"; }
+    let action = at(snapshot, 2);
+    if action == 0.0 { return "reject"; }
+    if action == 1.0 { return "build_index"; }
+    if action == 2.0 { return "add_vectors"; }
+    if action == 3.0 { return "probe_search"; }
+    if action == 4.0 { return "repair_vectors"; }
+    if action == 5.0 { return "swap_alias"; }
+    if action == 6.0 { return "delete_old_index"; }
+    "invalid"
+}
+
+// Stop at the first rejected event. No host effects run during replay.
+pub fn embedding_reindex_replay(events: arglist, values: vector) -> vector {
+    if args_len(events) != len(values) { return []; }
+    let mut state = embedding_reindex_start();
+    let mut i = 0;
+    while i < len(values) {
+        state = embedding_reindex_step(state, args_at(events, i), at(values, i));
+        if at(state, 2) == 0.0 { return []; }
+        i += 1;
+    }
+    state
+}
