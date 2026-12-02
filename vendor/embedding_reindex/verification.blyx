@@ -1,0 +1,68 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use std::cli;
+use embedding_reindex;
+
+pub fn embedding_reindex_verify_install() -> i64 {
+    let mut state = embedding_reindex_start();
+    state = embedding_reindex_step(state, "documents", 2.0);
+    if (embedding_reindex_command(state)) != "build_index" { return 1; }
+    state = embedding_reindex_step(state, "vectors", 2.0);
+    if (embedding_reindex_command(state)) != "add_vectors" { return 2; }
+    state = embedding_reindex_step(state, "finish", 0.0);
+    if (embedding_reindex_command(state)) != "probe_search" { return 3; }
+    state = embedding_reindex_step(state, "bad", 1.0);
+    if (embedding_reindex_command(state)) != "repair_vectors" { return 4; }
+    state = embedding_reindex_step(state, "vectors", 1.0);
+    if (embedding_reindex_command(state)) != "add_vectors" { return 5; }
+    state = embedding_reindex_step(state, "finish", 0.0);
+    if (embedding_reindex_command(state)) != "probe_search" { return 6; }
+    state = embedding_reindex_step(state, "good", 0.0);
+    if (embedding_reindex_command(state)) != "swap_alias" { return 7; }
+    if (len(embedding_reindex_step([], "bad", 0.0))) != 0 { return 8; }
+    if (embedding_reindex_command(embedding_reindex_step(embedding_reindex_start(), "unrecognized", 0.0))) != "reject" { return 9; }
+    if (len(embedding_reindex_replay(args_new(), [1]))) != 0 { return 10; }
+    let mut events = args_new();
+    events = args_push(events, "documents");
+    events = args_push(events, "vectors");
+    events = args_push(events, "finish");
+    events = args_push(events, "bad");
+    events = args_push(events, "vectors");
+    events = args_push(events, "finish");
+    events = args_push(events, "good");
+    if (embedding_reindex_command(embedding_reindex_replay(events, [2, 2, 0, 1, 1, 0, 0]))) != "swap_alias" { return 11; }
+    let branch_0 = embedding_reindex_step([0, 0, 0], "documents", 1.0);
+    if (at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && embedding_reindex_command(branch_0) == "build_index") != true { return 12; }
+    let branch_1 = embedding_reindex_step([1, 1, 0], "vectors", 1.0);
+    if (at(branch_1, 0) == 1.0 && at(branch_1, 1) == 0.0 && embedding_reindex_command(branch_1) == "add_vectors") != true { return 13; }
+    let branch_2 = embedding_reindex_step([1, 0, 0], "finish", 0.0);
+    if (at(branch_2, 0) == 2.0 && at(branch_2, 1) == 0.0 && embedding_reindex_command(branch_2) == "probe_search") != true { return 14; }
+    let branch_3 = embedding_reindex_step([2, 0, 0], "bad", 1.0);
+    if (at(branch_3, 0) == 1.0 && at(branch_3, 1) == 1.0 && embedding_reindex_command(branch_3) == "repair_vectors") != true { return 15; }
+    let branch_4 = embedding_reindex_step([2, 0, 0], "good", 0.0);
+    if (at(branch_4, 0) == 3.0 && at(branch_4, 1) == 0.0 && embedding_reindex_command(branch_4) == "swap_alias") != true { return 16; }
+    let branch_5 = embedding_reindex_step([3, 0, 0], "retire", 0.0);
+    if (at(branch_5, 0) == 4.0 && at(branch_5, 1) == 0.0 && embedding_reindex_command(branch_5) == "delete_old_index") != true { return 17; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn embedding_reindex_check_name(code: i64) -> str {
+    if code == 1 { return "documents 2.0: build_index"; }
+    if code == 2 { return "vectors 2.0: add_vectors"; }
+    if code == 3 { return "finish 0.0: probe_search"; }
+    if code == 4 { return "bad 1.0: repair_vectors"; }
+    if code == 5 { return "vectors 1.0: add_vectors"; }
+    if code == 6 { return "finish 0.0: probe_search"; }
+    if code == 7 { return "good 0.0: swap_alias"; }
+    if code == 8 { return "len(embedding_reindex_step([], \"bad\", 0.0))"; }
+    if code == 9 { return "embedding_reindex_command(embedding_reindex_step(embedding_reindex_start(), \"unrecognized\", 0.0))"; }
+    if code == 10 { return "len(embedding_reindex_replay(args_new(), [1]))"; }
+    if code == 11 { return "embedding_reindex_command(embedding_reindex_replay(events, [2, 2, 0, 1, 1, 0, 0]))"; }
+    if code == 12 { return "at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && embedding_reindex_command(branch_0) == \"build_index\""; }
+    if code == 13 { return "at(branch_1, 0) == 1.0 && at(branch_1, 1) == 0.0 && embedding_reindex_command(branch_1) == \"add_vectors\""; }
+    if code == 14 { return "at(branch_2, 0) == 2.0 && at(branch_2, 1) == 0.0 && embedding_reindex_command(branch_2) == \"probe_search\""; }
+    if code == 15 { return "at(branch_3, 0) == 1.0 && at(branch_3, 1) == 1.0 && embedding_reindex_command(branch_3) == \"repair_vectors\""; }
+    if code == 16 { return "at(branch_4, 0) == 3.0 && at(branch_4, 1) == 0.0 && embedding_reindex_command(branch_4) == \"swap_alias\""; }
+    if code == 17 { return "at(branch_5, 0) == 4.0 && at(branch_5, 1) == 0.0 && embedding_reindex_command(branch_5) == \"delete_old_index\""; }
+    ""
+}
